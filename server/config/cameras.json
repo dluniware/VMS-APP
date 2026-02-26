@@ -1,0 +1,12 @@
+[
+  {
+    "id": "mockcam-1",
+    "name": "CP Plus Camera",
+    "type": "RTSP",
+    "rtspUrl": "rtsp://admin:Earn%407899@192.168.100.166:554/ch1/main/av_stream",
+    "fps": 15
+  }
+]
+
+
+  

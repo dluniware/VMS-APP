@@ -1,0 +1,5 @@
+rtsp: yes
+rtspAddress: :8554
+
+paths:
+  all:

@@ -1,0 +1,85 @@
+{
+  "name": "vms-desktop",
+  "version": "1.0.0",
+  "description": "VMS Desktop - RTSP to WebRTC Viewer",
+  "main": "electron/main.js",
+  "author": "VMS",
+  "scripts": {
+    "prebuild": "node -e \"const { execSync } = require('child_process'); try { execSync('hdiutil detach \\\"/Volumes/VMS Desktop 1.0.0\\\" 2>/dev/null || true', { stdio: 'ignore' }); } catch(e) {}\"",
+    "start": "electron .",
+    "dev": "electron .",
+    "debug": "electron --inspect=5858 .",
+    "server": "node server/index.js",
+    "build": "npm run prebuild && electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:mac:intel": "electron-builder --mac --x64",
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --win --mac --linux",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "mediasoup": "^3.14.8",
+    "ws": "^8.17.0",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.unicapture.desktop",
+    "productName": "VMS Desktop",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/mediasoup/**/*",
+      "node_modules/ffmpeg-static/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "category": "Network"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
